@@ -1,0 +1,669 @@
+{
+  "ScheduleSettings": {
+    "_aciklama": "Ders programı çizelgesinin boyutlarını (gün ve saat sayısı) ve zamanlarını belirler.",
+    "num_days": 5,
+    "num_periods": 10,
+    "enforce_kultur_limit": true,
+    "PeriodTimes": [
+      [ "08:00", "08:40" ],
+      [ "08:50", "09:30" ],
+      [ "09:40", "10:20" ],
+      [ "10:30", "11:10" ],
+      [ "11:20", "12:00" ],
+      [ "12:40", "13:20" ],
+      [ "13:30", "14:10" ],
+      [ "14:20", "15:00" ],
+      [ "15:10", "15:50" ],
+      [ "16:00", "16:40" ],
+      [ "16:50", "17:30" ],
+      [ "17:40", "18:20" ],
+      [ "18:30", "19:10" ],
+      [ "19:20", "20:00" ],
+      [ "20:10", "20:50" ],
+      [ "21:00", "21:40" ]
+    ]
+  },
+  "AppContainer": {
+    "_aciklama": "Uygulamanın ana çerçevesi, arka planı ve ana sekmelerinin stillerini içerir.",
+    "MainWindow": {
+      "_aciklama": "Uygulamanın ana penceresinin arka plan rengi.",
+      "background-color": "#D9E6F2FF"
+    },
+    "TabWidget": {
+      "_aciklama": "Uygulamanın ana sekmeli yapısının genel stili.",
+      "sub-controls": {
+        "::pane": {
+          "border": "2px solid #33FFFFFF"
+        },
+        "QTabBar::tab": {
+          "background-color": "#afd7ff",
+          "color": "black",
+          "padding": "12px 20px",
+          "border-top-left-radius": "8px",
+          "border-top-right-radius": "8px",
+          "margin-right": "2px",
+          "font-weight": "bold"
+        },
+        "QTabBar::tab:hover": {
+          "background-color": "#c01818d8"
+        },
+        "QTabBar::tab:selected": {
+          "background-color": "#63aef9",
+          "border-bottom": "3px solid #e74c3c"
+        }
+      }
+    },
+    "BackButton": {
+      "_aciklama": "Tüm sekmelerin sol üst köşesinde bulunan 'Ana Menü'ye dönüş butonu. Temel stilini 'StandartButon'dan alır.",
+      "base": "StandartButon.base",
+      "renk_temasi": "Gri",
+      "padding": "6px 10px",
+      "font-size": 10
+    }
+  },
+  "MainMenu": {
+    "_aciklama": "Uygulamanın başlangıç ekranında görünen ana navigasyon butonlarının ve etiketlerinin stillerini içerir.",
+    "Button": {
+      "_aciklama": "Ana menüdeki büyük, dairesel ikon butonlarının stili. Boyut, arkaplan rengi, kenarlık ve gölge gibi özellikler buradan ayarlanır.",
+      "icon-size": [
+        110,
+        110
+      ],
+      "fixed-size": [
+        120,
+        120
+      ],
+      "radius": 30,
+      "background-color": "#26ADD7FF",
+      "background-color-hover": "#40908F8F",
+      "border": "1px solid #33FFFFFF",
+      "shadow": {
+        "_aciklama": "Butonlara derinlik hissi veren gölge efekti.",
+        "blur": 25,
+        "color": "white",
+        "offset-x": 5,
+        "offset-y": 5
+      }
+    },
+    "Label": {
+      "_aciklama": "Ana menüdeki ikon butonlarının altında yer alan metin etiketlerinin stili. Beyaz yazıya hafif bir siyah gölge eklenerek okunurluk artırılmıştır.",
+      "color": "white",
+      "font-size": 12,
+      "font-weight": "bold",
+      "shadow": {
+        "_aciklama": "Yazıyı arka plandan ayırarak daha okunaklı hale getiren gölge efekti.",
+        "blur": 10,
+        "color": "#000000",
+        "offset-x": 3,
+        "offset-y": 3
+      }
+    }
+  },
+  "LoginPanel": {
+    "_aciklama": "Ana menüdeki kullanıcı giriş panelinin stilleri.",
+    "GroupBox": {
+      "_aciklama": "Giriş panelinin çerçevesi ve başlığı.",
+      "background-color": "rgba(255, 255, 255, 0.1)",
+      "border": "1px solid #AAAAAA",
+      "border-radius": 10,
+      "margin-top": "10px",
+      "padding": "10px",
+      "sub-controls": {
+        "QGroupBox::title": {
+          "_aciklama": "'Kullanıcı Girişi' başlık yazısı.",
+          "subcontrol-origin": "margin",
+          "subcontrol-position": "top center",
+          "padding": "0 5px",
+          "color": "black",
+          "font-weight": "bold"
+        },
+        "QLabel": {
+          "_aciklama": "Kutu içindeki 'Kullanıcı Adı', 'Şifre' gibi etiketler.",
+          "color": "black",
+          "font-weight": "bold",
+          "background-color": "transparent"
+        }
+      }
+    },
+    "Label": {
+      "_aciklama": "Bu anahtar artık 'GroupBox.sub-controls.QLabel' tarafından yönetiliyor, ancak referans olarak kalabilir.",
+      "color": "black",
+      "font-weight": "bold",
+      "background-color": "transparent"
+    },
+    "ErrorLabel": {
+      "_aciklama": "Giriş panelindeki hata mesajı etiketi.",
+      "color": "red",
+      "font-weight": "bold",
+      "background-color": "transparent"
+    },
+    "InputFields": {
+      "_aciklama": "Kullanıcı adı ve şifre giriş kutuları.",
+      "background-color": "#FFFFFF",
+      "color": "#000000",
+      "border": "1px solid #AAAAAA",
+      "radius": 5,
+      "padding": "5px"
+    }
+  },
+  "BilesenStilleri": {
+    "_aciklama": "Uygulama genelinde tekrar eden bileşenler için standart stil şablonları.",
+    "StandartComboBox": {
+      "_aciklama": "Uygulama genelindeki tüm ComboBox'lar için temel stil. Hem kutunun kendisini hem de açılır listeyi stilize eder.",
+      "color": "black",
+      "background-color": "white",
+      "border": "1px solid #AAAAAA",
+      "radius": 5,
+      "padding": "4px",
+      "sub-controls": {
+        "QComboBox QAbstractItemView": {
+          "_aciklama": "Açılır listenin kendisinin stili. Yazı rengi, arkaplanı ve seçili öğenin rengi buradan ayarlanır.",
+          "color": "white",
+          "background-color": "#34495E",
+          "selection-background-color": "#63aef9"
+        }
+      }
+    }
+  },
+  "StandartButon": {
+    "_aciklama": "Uygulama içindeki 'Ekle', 'Sil', 'Kaydet' gibi genel butonlar için temel 'camsı' stil şablonunu ve renk paletini içerir.",
+    "base": {
+      "_aciklama": "Tüm standart butonların miras alacağı temel ve ortak stil özellikleri. Bu, tüm butonların tutarlı bir görünüme sahip olmasını sağlar.",
+      "color": "white",
+      "font-weight": "bold",
+      "radius": 8,
+      "padding": "8px 12px",
+      "border": "1px solid #66FFFFFF",
+      "shadow": {
+        "_aciklama": "Butonlara hafif bir derinlik ve kabartma hissi veren gölge.",
+        "blur": 15,
+        "color": "#4F000000",
+        "offset-x": 3,
+        "offset-y": 3
+      }
+    },
+    "hover": {
+      "_aciklama": "Fare ile bir butonun üzerine gelindiğinde uygulanacak stil değişiklikleri. Genellikle kenarlık rengini daha belirgin hale getirir.",
+      "border": "3px solid #B3FFFFFF"
+    },
+    "pressed": {
+      "_aciklama": "Bir butona tıklandığı anda uygulanacak stil değişiklikleri.",
+      "border": "1px solid #E6FFFFFF"
+    },
+    "renkler": {
+      "_aciklama": "Butonlar için seçilebilir renk temaları. Her tema, 'base' stilinin üzerine uygulanır.",
+      "Yesil": {
+        "_aciklama": "Genellikle 'Ekle' veya 'Onayla' gibi olumlu işlemler için kullanılır.",
+        "background-color": "#BF2ECC71",
+        "background-color-hover": "#E62ECC71"
+      },
+      "Mavi": {
+        "_aciklama": "'Düzenle' gibi standart işlemler için kullanılır.",
+        "background-color": "#BF3498DB",
+        "background-color-hover": "#E63498DB"
+      },
+      "Kirmizi": {
+        "_aciklama": "'Sil' veya 'İptal' gibi tehlikeli veya geri döndürülemez işlemler için kullanılır.",
+        "background-color": "#BFE74C3C",
+        "background-color-hover": "#E6E74C3C"
+      },
+      "Koyu": {
+        "_aciklama": "'Kaydet' gibi önemli işlemler için kullanılır.",
+        "color": "white",
+        "background-color": "#7f003f",
+        "background-color-hover": "#7c3055"
+      },
+      "Gri": {
+        "_aciklama": "'Yazdır' gibi ikincil işlemler için kullanılır.",
+        "background-color": "#ff7f00",
+        "background-color-hover": "#ffaf66"
+      }
+    }
+  },
+  "VeriYonetimi": {
+    "_aciklama": "Veri Yönetimi sekmesi altındaki 'Öğretmenler', 'Dersler' ve 'Sınıflar' sayfalarının ortak stilini belirler.",
+    "HeaderLabel": {
+      "background-color": "#afd7ff",
+      "color": "black",
+      "font-size": 12,
+      "font-weight": "bold",
+      "padding": 8,
+      "border-top-left-radius": 15,
+      "border-top-right-radius": 15
+    },
+    "ListWidget": {
+      "background-color": "#afd7ff",
+      "color": "black",
+      "border": "1px solid #006bd6",
+      "sub-controls": {
+        "::item:hover": {
+          "background-color": "#00008B",
+          "color": "white"
+        },
+        "::item:selected": {
+          "background-color": "#00008B",
+          "color": "white"
+        }
+      }
+    },
+    "Buttons": {
+      "_aciklama": "Bu bölümdeki butonların hepsi StandartButon'dan miras alır ve sadece ikon/renk gibi özelliklerini belirler.",
+      "AddButton": {
+        "base": "StandartButon.base",
+        "renk_temasi": "Yesil",
+        "label": " Ekle",
+        "icon": "fa5s.plus-circle"
+      },
+      "EditButton": {
+        "base": "StandartButon.base",
+        "renk_temasi": "Mavi",
+        "label": " Düzenle",
+        "icon": "fa5s.edit"
+      },
+      "DeleteButton": {
+        "base": "StandartButon.base",
+        "renk_temasi": "Kirmizi",
+        "label": " Sil",
+        "icon": "fa5s.trash-alt"
+      },
+      "SaveButton": {
+        "base": "StandartButon.base",
+        "renk_temasi": "Koyu",
+        "label": " Kaydet",
+        "icon": "fa5s.save"
+      },
+      "PrintButton": {
+        "base": "StandartButon.base",
+        "renk_temasi": "Gri",
+        "icon": "fa5s.print",
+        "tooltip": "Bu listeyi yazdır",
+        "padding": "8px 8px"
+      }
+    }
+  },
+  "Atamalar": {
+    "_aciklama": "Derslerin sınıflara ve öğretmenlerin derslere atandığı ekranların stilini belirler.",
+    "SinifaDersAtama": {
+      "_aciklama": "'Sınıfa Ders Atama' sekmesinin stil ayarları.",
+      "Labels": {
+        "color": "black",
+        "font-weight": "bold"
+      },
+      "HeaderLabel": {
+        "background-color": "#8fbcf7",
+        "color": "black",
+        "font-size": 12,
+        "font-weight": "bold",
+        "padding": 8,
+        "border-top-left-radius": 15,
+        "border-top-right-radius": 15
+      },
+      "ListWidget": {
+        "background-color": "#8fbcf7",
+        "color": "black",
+        "border": "1px solid #CCCCCC",
+        "sub-controls": {
+          "::item:hover": {
+            "_aciklama": "Fare ile dersin üzerine gelindiğindeki arka plan rengi.",
+            "background-color": "#00008B",
+            "color": "white"
+          },
+          "::item:selected": {
+            "_aciklama": "Bir öğe seçildiğindeki arka plan rengi.",
+            "background-color": "#00008B",
+            "color": "white"
+          }
+        }
+      },
+      "ComboBox": {
+        "_aciklama": "Bu sekmedeki 'Atama Yapılacak Sınıf' açılır menüsü. Stillerini doğrudan alır.",
+        "color": "black",
+        "background-color": "white",
+        "border": "1px solid #AAAAAA",
+        "radius": 5,
+        "padding": "4px",
+        "sub-controls": {
+          "QComboBox QAbstractItemView": {
+            "color": "white",
+            "background-color": "#34495E",
+            "selection-background-color": "#63aef9"
+          }
+        }
+      },
+      "Buttons": {
+        "TopluAtaMavi": {
+          "base": "StandartButon.base",
+          "renk_temasi": "Mavi"
+        },
+        "TemizleKirmizi": {
+          "base": "StandartButon.base",
+          "renk_temasi": "Kirmizi"
+        },
+        "YazdirGri": {
+          "base": "StandartButon.base",
+          "renk_temasi": "Gri",
+          "icon": "fa5s.print",
+          "tooltip": "Mevcut atamaları yazdır",
+          "padding": "8px 8px"
+        },
+        "AtaYesil": {
+          "base": "StandartButon.base",
+          "renk_temasi": "Yesil",
+          "icon": "fa5s.arrow-right",
+          "padding": "15px 5px",
+          "tooltip": "Seçili dersleri sınıfa ata"
+        },
+        "CikarKirmizi": {
+          "base": "StandartButon.base",
+          "renk_temasi": "Kirmizi",
+          "icon": "fa5s.arrow-left",
+          "padding": "15px 5px",
+          "tooltip": "Seçili dersleri sınıftan çıkar"
+        }
+      }
+    },
+    "DerseOgretmenAtama": {
+      "_aciklama": "'Derse Öğretmen Atama' sekmesinin stil ayarları.",
+      "Labels": {
+        "_aciklama": "Bu sekmedeki 'Öğretmen Ataması Yapılacak Sınıf:' etiketinin stili.",
+        "color": "black",
+        "font-weight": "bold",
+        "background-color": "transparent",
+        "padding": "5px"
+      },
+      "ComboBox": {
+        "_aciklama": "Sınıf seçimi yapılan açılır menünün kutu stili. Stillerini doğrudan alır.",
+        "color": "black",
+        "background-color": "white",
+        "border": "1px solid #AAAAAA",
+        "radius": 5,
+        "padding": "4px",
+        "sub-controls": {
+          "QComboBox QAbstractItemView": {
+            "color": "white",
+            "background-color": "#34495E",
+            "selection-background-color": "#63aef9"
+          }
+        }
+      },
+      "TableWidget": {
+        "background-color": "#8fbcf7",
+        "border": "1px solid #CCCCCC",
+        "radius": 5,
+        "gridline-color": "#0a74ff",
+        "sub-controls": {
+          "QHeaderView::section": {
+            "background-color": "#34495E",
+            "color": "white",
+            "font-weight": "bold",
+            "padding": "6px"
+          },
+          "::item": {
+            "color": "#333333",
+            "padding": "8px 5px"
+          }
+        }
+      },
+      "CellLabel": {
+        "color": "#333333",
+        "font-size": 10
+      },
+      "Buttons": {
+        "AtaDuzenleMavi": {
+          "base": "StandartButon.base",
+          "renk_temasi": "Mavi",
+          "icon": "fa5s.user-edit",
+          "padding": "5px",
+          "tooltip": "Bu derse atanacak öğretmenleri seç"
+        }
+      }
+    }
+  },
+  "Kisitlamalar": {
+    "_aciklama": "Öğretmenlerin meşgul saatlerinin ve sınıfların kapalı/kilitli ders saatlerinin belirlendiği ekranların stilini içerir.",
+    "TabContainer": {
+      "_aciklama": "Kısıtlamalar sekmesinin genel ana arka plan rengi.",
+      "background-color": "#34495E"
+    },
+    "SubTabWidget": {
+      "_aciklama": "Kısıtlamalar sekmesi içindeki 'Öğretmen Kısıtlamaları' ve 'Sınıf Kısıtlamaları' alt sekmelerinin stili.",
+      "sub-controls": {
+        "::pane": {
+          "_aciklama": "Alt sekmelerin içeriğinin gösterildiği ana alanın arka planı.",
+          "background-color": "#8fbcf7",
+          "border": "1px solid #CCCCCC",
+          "border-top-left-radius": "0px",
+          "border-top-right-radius": "6px",
+          "border-bottom-left-radius": "6px",
+          "border-bottom-right-radius": "6px"
+        },
+        "QTabBar::tab": {
+          "background-color": "#34495E",
+          "color": "white",
+          "padding": "10px 18px",
+          "border-top-left-radius": "6px",
+          "border-top-right-radius": "6px",
+          "margin-right": "1px",
+          "font-weight": "bold"
+        },
+        "QTabBar::tab:hover": {
+          "background-color": "#BDBDBD"
+        },
+        "QTabBar::tab:selected": {
+          "background-color": "#8fbcf7",
+          "color": "white"
+        }
+      }
+    },
+    "TabloRenkleri": {
+      "_aciklama": "Kısıtlama tablolarında hücrelere tıklandığında atanacak renkler. Bu renkler main.py tarafından doğrudan okunur.",
+      "OgretmenMusaitDegil": "#FFCCCC",
+      "SinifKapali": "#FFE0B2",
+      "DersKilitli": "#C8E6C9",
+      "Koordinatorluk": "#BBDEFB",
+      "StajGunu": "#E1BEE7"
+    },
+    "Labels": {
+      "color": "black",
+      "background-color": "#8fbcf7",
+      "border-top-left-radius": 15,
+      "border-top-right-radius": 15,
+      "padding": "5px 10px"
+    },
+    "ComboBox": {
+      "_aciklama": "Öğretmen, sınıf veya kilitlenecek ders seçimi yapılan açılır menülerin kutu stili.",
+      "color": "black",
+      "background-color": "white",
+      "border": "1px solid #AAAAAA",
+      "radius": 5,
+      "padding": "4px",
+      "sub-controls": {
+        "QComboBox QAbstractItemView": {
+          "_aciklama": "Açılır listenin kendisinin stili. Yazı rengi, arkaplanı ve seçili öğenin rengi buradan ayarlanır.",
+          "color": "white",
+          "background-color": "#34495E",
+          "selection-background-color": "#63aef9"
+        }
+      }
+    },
+    "ScheduleTable": {
+      "_aciklama": "Kısıtlama saatlerinin girildiği ana çizelgenin stili.",
+      "background-color": "white",
+      "sub-controls": {
+        "QHeaderView::section": {
+          "font-size": 7,
+          "font-weight": "bold",
+          "color": "black",
+          "background-color": "#8fbcf7",
+          "border": "1px solid #DDDDDD",
+          "padding": "2px"
+        },
+        "::item": {
+          "color": "black",
+          "border": "1px solid #EEEEEE"
+        }
+      }
+    }
+  },
+  "ProgramSayfasi": {
+    "_aciklama": "Oluşturulmuş ders programlarının görüntülendiği 'Sınıf Programları' ve 'Öğretmen Programları' sekmelerinin stilini belirler.",
+    "PageTitle": {
+      "_aciklama": "Sayfanın en üstündeki ana başlığın ('MEYDANBAŞI...') stili.",
+      "color": "black",
+      "background-color": "transparent",
+      "font-size": 12,
+      "font-weight": "bold"
+    },
+    "PageSubtitle": {
+      "_aciklama": "Ana başlığın altındaki alt başlığın ('HAFTALIK SINIF DERS PROGRAMI' vb.) stili.",
+      "color": "black",
+      "background-color": "transparent",
+      "font-size": 11
+    },
+    "InfoLabel": {
+      "_aciklama": "'Sınıfın Adı:', 'Tarih:', 'TOPLAM DERS SAYISI:' gibi bilgilendirme etiketlerinin stili.",
+      "color": "black",
+      "background-color": "transparent",
+      "font-size": 10,
+      "font-weight": "bold"
+    },
+    "SignatureLabel": {
+      "_aciklama": "Sayfanın en altındaki imza alanlarının ('Okul Müdürü' vb.) stili.",
+      "color": "black",
+      "background-color": "transparent",
+      "font-size": 10
+    },
+    "ComboBox": {
+      "_aciklama": "Programı görüntülenecek sınıfı veya öğretmeni seçmek için kullanılan açılır menünün stili.",
+      "base": "BilesenStilleri.StandartComboBox"
+    },
+    "Buttons": {
+      "_aciklama": "Bu sayfadaki 'Kaydet' ve 'Yazdır' butonlarının ikon ve etiket gibi özel ayarları.",
+      "Kaydet": {
+        "label": " Kaydet",
+        "icon": "fa5s.save",
+        "tooltip": "Programdaki değişiklikleri kaydet"
+      },
+      "Yazdir": {
+        "icon": "fa5s.print",
+        "tooltip": "Programı Yazdır"
+      }
+    },
+    "ScheduleTable": {
+      "_aciklama": "Ana ders programı çizelgesinin stili.",
+      "background-color": "white",
+      "color": "black",
+      "sub-controls": {
+        "QHeaderView::section": {
+          "_aciklama": "Çizelgenin başlıkları (GÜN, 08:00 vb.).",
+          "font-family": "Arial",
+          "font-size": "8pt",
+          "font-weight": "bold",
+          "color": "black",
+          "background-color": "white",
+          "border": "1px solid black",
+          "padding": "4px"
+        },
+        "::item": {
+          "_aciklama": "Çizelgenin içindeki ders hücreleri.",
+          "font-family": "Arial",
+          "font-size": "8pt",
+          "font-weight": "normal",
+          "color": "black",
+          "background-color": "white",
+          "border": "1px solid #CCCCCC"
+        }
+      }
+    },
+    "LegendTable": {
+      "_aciklama": "Program sayfasının altındaki ders-öğretmen eşleştirme listesi olan lejant tablosunun stili.",
+      "background-color": "white",
+      "border": "1px solid black",
+      "gridline-color": "#B0B0B0",
+      "sub-controls": {
+        "QHeaderView::section": {
+          "_aciklama": "Lejant başlıkları (DERSİN ADI vb.).",
+          "font-family": "Arial",
+          "font-size": "8pt",
+          "font-weight": "bold",
+          "color": "#000000",
+          "background-color": "#F0F0F0",
+          "border-bottom": "1px solid black",
+          "padding": "4px"
+        },
+        "::item": {
+          "_aciklama": "Lejantın içindeki satırlar.",
+          "font-family": "Arial",
+          "font-size": "8pt",
+          "color": "#000000",
+          "background-color": "white",
+          "padding": "5px"
+        }
+      }
+    }
+  },
+  "CizelgeOlustur": {
+    "_aciklama": "Ders programı oluşturma motorunun çalıştırıldığı sekmenin stilini içerir.",
+    "HeaderLabel": {
+      "_aciklama": "Sekmenin en üstünde yer alan 'Programını Oluşturmak İstediğiniz Sınıfları Seçin:' başlık yazısının stili.",
+      "color": "black",
+      "font-size": 12,
+      "font-weight": "bold",
+      "padding": "5px"
+    }
+  },
+  "SinavPlanlama": {
+    "_aciklama": "Kelebek sistemi sınav planlama sekmesinin stilleri.",
+    "HeaderLabel": {
+      "background-color": "#004080",
+      "color": "white",
+      "font-size": 12,
+      "font-weight": "bold",
+      "padding": 8,
+      "border-top-left-radius": 15,
+      "border-top-right-radius": 15
+    },
+    "GroupBox": {
+      "base": "LoginPanel.GroupBox",
+      "sub-controls": {
+        "QGroupBox::title": {
+          "color": "black",
+          "font-weight": "bold"
+        },
+        "QLabel": {
+          "color": "black",
+          "font-weight": "bold",
+          "background-color": "transparent"
+        }
+      }
+    },
+    "ListWidget": {
+      "base": "VeriYonetimi.ListWidget",
+      "background-color": "#E0E9F5"
+    }
+  },
+  "SayfaDuzeni": {
+    "_aciklama": "Yazdırma çıktısının (A4 sayfası) genel yerleşim ayarlarını içerir. Buradaki değerler, başlıkların, tablonun ve imzaların sayfadaki konumlarını ve boşluklarını piksel olarak belirler.",
+    "solKenarBosluk": 50,
+    "sagKenarBosluk": 50,
+    "kenarBosluk": 60,
+    "tabloGenislik": 800,
+    "tabloyukseklik": 400,
+    "baslik_Y_Pos": 20,
+    "basliklar_Arasi_Bosluk": 30,
+    "bilgiPaneli_Y_Offset": 100,
+    "bilgiPaneli_Icerik_Dikey_Bosluk": 25,
+    "anaTablo_Y_Offset": 170,
+    "anaTablo_Satir_Yuksekligi": 38,
+    "anaTablo_Baslik_Yuksekligi": 45,
+    "tablo_ToplamDers_Arasi_Bosluk": 25,
+    "toplamDers_Lejant_Arasi_Bosluk": 15,
+    "imza_Alttan_Bosluk": 200,
+    "buton_Imza_Arasi_Dikey_Bosluk": 60
+  },
+  "MessageBox": {
+    "background-color": "#FFFFFF",
+    "title-color": "#000000",
+    "info-color": "#333333"
+  }
+}
